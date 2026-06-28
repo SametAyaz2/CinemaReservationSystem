@@ -1,0 +1,156 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CinemaReservationSystemApi</name>
+    </assembly>
+    <members>
+        <member name="T:CinemaReservation.Controllers.DashboardController">
+            <summary>
+            Dashboard için istatistiksel veriler sağlayan kontrolcü.
+            </summary>
+        </member>
+        <member name="M:CinemaReservation.Controllers.DashboardController.GetStatistics">
+            <summary>
+            Sistemin genel istatistiklerini getirir.
+            </summary>
+        </member>
+        <member name="T:CinemaReservation.Controllers.MoviesController">
+            <summary>
+            Film yönetimi ve arama endpointlerini sağlar.
+            </summary>
+        </member>
+        <member name="M:CinemaReservation.Controllers.MoviesController.GetMovies">
+            <summary>
+            Tüm filmleri listeler.
+            </summary>
+        </member>
+        <member name="M:CinemaReservation.Controllers.MoviesController.SearchMovies(System.String)">
+            <summary>
+            Film başlığına göre arama yapar.
+            </summary>
+        </member>
+        <member name="M:CinemaReservation.Controllers.MoviesController.GetMovie(System.Int32)">
+            <summary>
+            Film detayını seans ve boş koltuk bilgileriyle getirir.
+            </summary>
+        </member>
+        <member name="M:CinemaReservation.Controllers.ReservationsController.GetReservations">
+            <summary> Mevcut tüm rezervasyonları listeler </summary>
+        </member>
+        <member name="M:CinemaReservation.Controllers.ReservationsController.CreateReservation(CinemaReservation.Models.ReservationRequest)">
+            <summary> Yeni bir rezervasyon oluşturur (Koltuk kontrolü içerir) </summary>
+        </member>
+        <member name="M:CinemaReservation.Controllers.ReservationsController.CancelReservation(System.Int32)">
+            <summary> Rezervasyonu iptal eder ve koltuğu serbest bırakır </summary>
+        </member>
+        <member name="M:CinemaReservation.Controllers.SessionsController.GetSessions">
+            <summary> Tüm seansları listeler </summary>
+        </member>
+        <member name="M:CinemaReservation.Controllers.SessionsController.GetSession(System.Int32)">
+            <summary> ID'ye göre seans detayını getirir </summary>
+        </member>
+        <member name="M:CinemaReservation.Controllers.SessionsController.GetSeats(System.Int32)">
+            <summary> Belirli bir seanstaki tüm koltukları ve doluluk durumlarını listeler </summary>
+        </member>
+        <member name="M:CinemaReservation.Controllers.SessionsController.GetUpcomingSessions">
+            <summary> Gelecekteki seansları listeler </summary>
+        </member>
+        <member name="M:CinemaReservation.Controllers.SessionsController.PostSession(CinemaReservation.Models.Session)">
+            <summary> Yeni bir seans oluşturur </summary>
+        </member>
+        <member name="T:CinemaReservation.Controllers.UsersController">
+            <summary>
+            Kullanıcıya özel işlemleri sağlayan kontrolcü.
+            </summary>
+        </member>
+        <member name="M:CinemaReservation.Controllers.UsersController.GetMyReservations">
+            <summary>
+            Giriş yapan kullanıcının rezervasyon geçmişini getirir.
+            </summary>
+        </member>
+        <member name="T:CinemaReservation.Models.Dtos.DashboardStatisticsDto">
+            <summary>
+            Dashboard için genel istatistikleri temsil eder.
+            </summary>
+        </member>
+        <member name="P:CinemaReservation.Models.Dtos.DashboardStatisticsDto.TotalMovies">
+            <summary>
+            Toplam film sayısı.
+            </summary>
+        </member>
+        <member name="P:CinemaReservation.Models.Dtos.DashboardStatisticsDto.TotalSessions">
+            <summary>
+            Toplam seans sayısı.
+            </summary>
+        </member>
+        <member name="P:CinemaReservation.Models.Dtos.DashboardStatisticsDto.TotalReservations">
+            <summary>
+            Toplam rezervasyon sayısı.
+            </summary>
+        </member>
+        <member name="P:CinemaReservation.Models.Dtos.DashboardStatisticsDto.FreeSeats">
+            <summary>
+            Boş koltuk sayısı.
+            </summary>
+        </member>
+        <member name="P:CinemaReservation.Models.Dtos.DashboardStatisticsDto.ReservedSeats">
+            <summary>
+            Dolu koltuk sayısı.
+            </summary>
+        </member>
+        <member name="T:CinemaReservation.Models.Dtos.MovieDetailDto">
+            <summary>
+            Film detayını ve ilgili seans bilgilerini içerir.
+            </summary>
+        </member>
+        <member name="T:CinemaReservation.Models.Dtos.MovieSessionDto">
+            <summary>
+            Film detayında döndürülecek seans bilgilerini temsil eder.
+            </summary>
+        </member>
+        <member name="T:CinemaReservation.Models.Dtos.ReservationHistoryDto">
+            <summary>
+            Kullanıcı rezervasyon geçmişini listelemek için kullanılan DTO.
+            </summary>
+        </member>
+        <member name="T:CinemaReservation.Models.Dtos.SessionSummaryDto">
+            <summary>
+            Seans listesini döndürmek için kullanılan basit temsil.
+            </summary>
+        </member>
+        <member name="T:CinemaReservation.Services.DashboardService">
+            <summary>
+            Dashboard istatistiklerini hesaplayan servis.
+            </summary>
+        </member>
+        <member name="T:CinemaReservation.Services.IDashboardService">
+            <summary>
+            Dashboard istatistiklerinin sağlandığı servis arayüzüdür.
+            </summary>
+        </member>
+        <member name="T:CinemaReservationSystemApi.Migrations.InitialCreate">
+            <inheritdoc />
+        </member>
+        <member name="M:CinemaReservationSystemApi.Migrations.InitialCreate.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:CinemaReservationSystemApi.Migrations.InitialCreate.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:CinemaReservationSystemApi.Migrations.InitialCreate.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:CinemaReservationSystemApi.Migrations.AddUsersTable">
+            <inheritdoc />
+        </member>
+        <member name="M:CinemaReservationSystemApi.Migrations.AddUsersTable.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:CinemaReservationSystemApi.Migrations.AddUsersTable.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:CinemaReservationSystemApi.Migrations.AddUsersTable.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>
